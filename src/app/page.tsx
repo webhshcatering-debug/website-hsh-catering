@@ -69,7 +69,10 @@ export default async function HomePage() {
       <SeoSchema content={content} />
 
       {/* Navigation Header */}
-      <Navbar company={content.company} />
+      <Navbar
+        company={content.company}
+        navigationLabels={content.navigationLabels}
+      />
 
       {/* Main Content Sections */}
       <main className="flex-1">
@@ -114,7 +117,10 @@ export default async function HomePage() {
       </main>
 
       {/* Social Media Connections & Footer */}
-      <SocialAndFooter company={content.company} />
+      <SocialAndFooter
+        company={content.company}
+        navigationLabels={content.navigationLabels}
+      />
 
       {/* Floating Instant WhatsApp Button */}
       <FloatingWhatsApp company={content.company} />

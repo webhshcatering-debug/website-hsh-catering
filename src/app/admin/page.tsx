@@ -13,6 +13,7 @@ import {
   HeroQualityCard,
   HeroVisualCopy,
   HeroVisualImages,
+  NavigationLabels,
 } from "@/types/content";
 import {
   Camera,
@@ -36,6 +37,7 @@ import {
   HelpCircle,
   Quote,
   Layout,
+  Menu,
   Info,
   User,
   KeyRound,
@@ -90,6 +92,7 @@ export default function AdminPage() {
     | "testimonials"
     | "faqs"
     | "company"
+    | "navigation"
     | "seo"
     | "logo"
   >("portfolio");
@@ -298,6 +301,17 @@ export default function AdminPage() {
         ...content.hero,
         visualCopy: { ...content.hero.visualCopy, [field]: value },
       },
+    });
+  };
+
+  const updateNavigationLabel = (
+    field: keyof NavigationLabels,
+    value: string,
+  ) => {
+    if (!content) return;
+    setContent({
+      ...content,
+      navigationLabels: { ...content.navigationLabels, [field]: value },
     });
   };
 
@@ -865,6 +879,18 @@ export default function AdminPage() {
           >
             <Share2 className="w-3.5 h-3.5" />
             <span>Kontak &amp; Sosmed</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("navigation")}
+            className={`px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 transition ${
+              activeTab === "navigation"
+                ? "bg-[#FAF8F5] text-[#1C1917] font-semibold shadow"
+                : "bg-[#1C1917] text-[#8C827A] hover:text-white border border-[#2F2C2A]"
+            }`}
+          >
+            <Menu className="w-3.5 h-3.5" />
+            <span>Navigasi</span>
           </button>
 
           <button
@@ -2807,7 +2833,53 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* ===================== TAB 8: SEO & FAVICON ===================== */}
+        {/* ===================== TAB 8: NAVIGASI ===================== */}
+        {activeTab === "navigation" && (
+          <div className="space-y-6 rounded-3xl border border-[#2F2C2A] bg-[#1C1917] p-6 sm:p-8">
+            <div>
+              <h3 className="mb-1 font-serif text-lg font-medium text-white">
+                Navigasi Navbar &amp; Footer
+              </h3>
+              <p className="text-xs text-[#8C827A]">
+                Setiap label dipakai bersama di Navbar desktop, menu mobile, dan footer agar tulisannya selalu sinkron.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {(
+                [
+                  ["home", "Menu Beranda"],
+                  ["about", "Menu Tentang"],
+                  ["portfolio", "Menu Galeri"],
+                  ["partners", "Menu Klien & Rekanan"],
+                  ["faq", "Menu FAQ"],
+                ] as const
+              ).map(([field, label]) => (
+                <div key={field}>
+                  <label className="mb-1 block text-xs font-mono text-[#A8A29E]">
+                    {label}
+                  </label>
+                  <input
+                    type="text"
+                    value={content.navigationLabels[field]}
+                    onChange={(e) => updateNavigationLabel(field, e.target.value)}
+                    className="w-full rounded-xl border border-[#2F2C2A] bg-[#141211] px-3.5 py-2 text-xs text-white"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <button
+              onClick={() => handleSave()}
+              disabled={isSaving || isUploading}
+              className="rounded-xl bg-[#FAF8F5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#1C1917] disabled:opacity-50"
+            >
+              Simpan Navigasi
+            </button>
+          </div>
+        )}
+
+        {/* ===================== TAB 9: SEO & FAVICON ===================== */}
         {activeTab === "seo" && (
           <div className="space-y-6 rounded-3xl border border-[#2F2C2A] bg-[#1C1917] p-6 sm:p-8">
             <div>

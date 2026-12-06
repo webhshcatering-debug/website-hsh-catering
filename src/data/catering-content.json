@@ -7,6 +7,13 @@
     "testimonials": true,
     "faqs": true
   },
+  "navigationLabels": {
+    "home": "Beranda",
+    "about": "Tentang Kami",
+    "portfolio": "Galeri Acara",
+    "partners": "Klien & Rekanan",
+    "faq": "FAQ"
+  },
   "company": {
     "name": "HSH Catering • Awesome Experience",
     "tagline": "Kemewahan Cita Rasa Nusantara & Internasional untuk Momen Spesial Anda",

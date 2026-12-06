@@ -1,6 +1,6 @@
 "use client";
 
-import { CompanyInfo } from "@/types/content";
+import { CompanyInfo, NavigationLabels } from "@/types/content";
 import {
   MessageCircle,
   Mail,
@@ -14,7 +14,9 @@ import { generateWhatsAppUrl } from "@/lib/utils";
 
 interface SocialAndFooterProps {
   company: CompanyInfo;
+  navigationLabels: NavigationLabels;
 }
+
 
 // Crisp refined inline SVG for Instagram
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -44,7 +46,10 @@ function FacebookIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-export default function SocialAndFooter({ company }: SocialAndFooterProps) {
+export default function SocialAndFooter({
+  company,
+  navigationLabels,
+}: SocialAndFooterProps) {
   const waUrl = generateWhatsAppUrl(
     company.whatsapp,
     company.whatsappPrefilledMessage,
@@ -119,7 +124,7 @@ export default function SocialAndFooter({ company }: SocialAndFooterProps) {
             {company.logoUrl && (
               <Link
                 href="/"
-                aria-label={`Beranda ${company.name}`}
+                aria-label={`${navigationLabels.home} ${company.name}`}
                 className="inline-flex"
               >
                 <img
@@ -139,12 +144,12 @@ export default function SocialAndFooter({ company }: SocialAndFooterProps) {
             <ul className="space-y-2.5 text-xs text-[#A8A29E]">
               <li>
                 <Link href="#beranda" className="hover:text-white transition">
-                  Beranda Utama
+                  {navigationLabels.home}
                 </Link>
               </li>
               <li>
                 <Link href="#tentang" className="hover:text-white transition">
-                  Tentang Royal Rasa
+                  {navigationLabels.about}
                 </Link>
               </li>
               <li>
@@ -152,17 +157,17 @@ export default function SocialAndFooter({ company }: SocialAndFooterProps) {
                   href="#portofolio"
                   className="hover:text-white transition"
                 >
-                  Galeri Acara
+                  {navigationLabels.portfolio}
                 </Link>
               </li>
               <li>
                 <Link href="#mitra" className="hover:text-white transition">
-                  Klien &amp; Rekanan
+                  {navigationLabels.partners}
                 </Link>
               </li>
               <li>
                 <Link href="#faq" className="hover:text-white transition">
-                  Tanya Jawab (FAQ)
+                  {navigationLabels.faq}
                 </Link>
               </li>
             </ul>

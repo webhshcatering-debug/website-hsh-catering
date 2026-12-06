@@ -7,6 +7,14 @@ export interface SectionVisibility {
   faqs: boolean;
 }
 
+export interface NavigationLabels {
+  home: string;
+  about: string;
+  portfolio: string;
+  partners: string;
+  faq: string;
+}
+
 export interface CompanyInfo {
   name: string;
   tagline: string;
@@ -161,6 +169,7 @@ export interface FaqsSectionConfig {
 
 export interface CateringContent {
   sectionVisibility?: SectionVisibility;
+  navigationLabels: NavigationLabels;
   company: CompanyInfo;
   seo: SeoSettings;
   menuPackages?: MenuPackage[];

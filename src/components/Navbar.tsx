@@ -2,15 +2,16 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { CompanyInfo } from "@/types/content";
+import { CompanyInfo, NavigationLabels } from "@/types/content";
 import { MessageCircle, Menu, X } from "lucide-react";
 import { generateWhatsAppUrl } from "@/lib/utils";
 
 interface NavbarProps {
   company: CompanyInfo;
+  navigationLabels: NavigationLabels;
 }
 
-export default function Navbar({ company }: NavbarProps) {
+export default function Navbar({ company, navigationLabels }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -68,31 +69,31 @@ export default function Navbar({ company }: NavbarProps) {
               href="#beranda"
               className="hover:text-[#1C1917] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-[#1C1917] hover:after:w-full after:transition-all"
             >
-              Beranda
+              {navigationLabels.home}
             </Link>
             <Link
               href="#tentang"
               className="hover:text-[#1C1917] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-[#1C1917] hover:after:w-full after:transition-all"
             >
-              Tentang
+              {navigationLabels.about}
             </Link>
             <Link
               href="#portofolio"
               className="hover:text-[#1C1917] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-[#1C1917] hover:after:w-full after:transition-all"
             >
-              Galeri Acara
+              {navigationLabels.portfolio}
             </Link>
             <Link
               href="#mitra"
               className="hover:text-[#1C1917] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-[#1C1917] hover:after:w-full after:transition-all"
             >
-              Klien &amp; Rekanan
+              {navigationLabels.partners}
             </Link>
             <Link
               href="#faq"
               className="hover:text-[#1C1917] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-[#1C1917] hover:after:w-full after:transition-all"
             >
-              FAQ
+              {navigationLabels.faq}
             </Link>
           </nav>
 
@@ -135,35 +136,35 @@ export default function Navbar({ company }: NavbarProps) {
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[#B38E5D] transition py-1"
             >
-              Beranda
+              {navigationLabels.home}
             </Link>
             <Link
               href="#tentang"
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[#B38E5D] transition py-1"
             >
-              Tentang Kami
+              {navigationLabels.about}
             </Link>
             <Link
               href="#portofolio"
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[#B38E5D] transition py-1"
             >
-              Galeri Acara
+              {navigationLabels.portfolio}
             </Link>
             <Link
               href="#mitra"
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[#B38E5D] transition py-1"
             >
-              Klien &amp; Rekanan
+              {navigationLabels.partners}
             </Link>
             <Link
               href="#faq"
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[#B38E5D] transition py-1"
             >
-              FAQ
+              {navigationLabels.faq}
             </Link>
           </nav>
 

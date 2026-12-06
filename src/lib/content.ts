@@ -7,6 +7,14 @@ import { shouldUseBlobStorage } from "@/lib/blob-storage";
 const DATA_FILE_PATH = path.join(process.cwd(), "src", "data", "catering-content.json");
 const CONTENT_BLOB_PATH = "cms/catering-content.json";
 
+const DEFAULT_NAVIGATION_LABELS = {
+  home: "Beranda",
+  about: "Tentang Kami",
+  portfolio: "Galeri Acara",
+  partners: "Klien & Rekanan",
+  faq: "FAQ",
+};
+
 const DEFAULT_HERO_QUALITY_CARD = {
   badge: "Komitmen Mutu & Higienitas",
   headline: "Executive Chef & 100% Sertifikasi Halal",
@@ -38,6 +46,14 @@ async function readCloudContent(): Promise<CateringContent | null> {
   if (!result) return null;
 
   return JSON.parse(await new Response(result.stream).text()) as CateringContent;
+}
+
+function ensureNavigationLabels(content: CateringContent): CateringContent {
+  content.navigationLabels = {
+    ...DEFAULT_NAVIGATION_LABELS,
+    ...content.navigationLabels,
+  };
+  return content;
 }
 
 function ensureHeroContent(content: CateringContent): CateringContent {
@@ -87,6 +103,7 @@ export async function getContent(): Promise<CateringContent> {
       : JSON.parse(await fs.readFile(DATA_FILE_PATH, "utf-8"));
     ensureSeoSettings(data);
     ensureHeroContent(data);
+    ensureNavigationLabels(data);
 
     // Safety check: ensure portfolio never exceeds 10
     if (data.portfolio && data.portfolio.length > 10) {
@@ -114,6 +131,7 @@ export async function saveContent(newData: CateringContent): Promise<CateringCon
 
   ensureSeoSettings(newData);
   ensureHeroContent(newData);
+  ensureNavigationLabels(newData);
   newData.lastUpdated = new Date().toISOString();
 
   const jsonString = JSON.stringify(newData, null, 2);
